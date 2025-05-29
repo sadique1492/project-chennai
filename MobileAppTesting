@@ -1,1 +1,120 @@
+package org.projects;
 
+import java.time.Duration;
+
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.DesiredCapabilities;
+
+import io.appium.java_client.AppiumDriver;
+
+public class ClassA {
+	public static void main(String[] args) {
+		// 1. Set the Desired Capabilities
+		DesiredCapabilities capabilities = new DesiredCapabilities();
+		capabilities.setCapability("appium:deviceName", "kjhfkjsfh");
+		capabilities.setCapability("appium:platformName", "Android");
+		capabilities.setCapability("appium:platformVersion", "14");
+		capabilities.setCapability("appium:appPackage", "com.omr_branch");
+		capabilities.setCapability("appium:appActivity", "com.omr_branch.MainActivity");
+		capabilities.setCapability("appium:automationName", "UIAutomator2");
+
+		// 2. Launch App
+		WebDriver driver = new AppiumDriver(capabilities);
+
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
+		
+		Dimension size = driver.manage().window().getSize();
+		System.out.println(size);
+
+		int width = size.getWidth();
+		System.out.println(width);
+		
+		int height = size.getHeight();
+		System.out.println(height);
+		
+		int centerX=width/2;
+		System.out.println(centerX);
+		
+		int startY=(int)(height*0.80);
+		System.out.println(startY);
+		
+		int endY=(int)(height*0.20);
+		System.out.println(endY);
+		
+		WebElement txtEmailAddress = driver.findElement(By.xpath("//android.widget.EditText[@content-desc='Email Address']"));
+		txtEmailAddress.sendKeys("abc@gmail.com");
+		
+		WebElement txtPassword = driver.findElement(By.xpath("//android.widget.EditText[@content-desc='Password']"));
+		txtPassword.sendKeys("abc@123");
+		
+		WebElement btnLogin = driver.findElement(By.xpath("//android.widget.TextView[@text='Login']"));
+		btnLogin.click();
+		
+		WebElement txtUserName = driver.findElement(By.xpath("//android.widget.TextView[@resource-id='header_welcome']"));
+		System.out.println(txtUserName.getText());
+		
+		WebElement ddnStateName = driver.findElement(By.xpath("//android.widget.TextView[@text='Select State']"));
+		ddnStateName.click();
+		
+		WebElement ddnTextStateName = driver.findElement(By.xpath("//android.view.ViewGroup[@content-desc='Karnataka']"));
+		ddnTextStateName.click();
+		
+		WebElement ddnCity = driver.findElement(By.xpath("//android.widget.TextView[@text='Select City']"));
+		ddnCity.click();
+		
+		WebElement ddnTextCity = driver.findElement(By.xpath("//android.widget.TextView[@text='Bengaluru']"));
+		ddnTextCity.click();
+		
+		WebElement ddnRoomType = driver.findElement(By.xpath("//android.widget.TextView[@text='Select Room Type']"));
+		ddnRoomType.click();
+		
+		WebElement ddnTextRoomType = driver.findElement(By.xpath("//android.widget.TextView[@text='Suite']"));
+		ddnTextRoomType.click();
+		
+		WebElement btnCheckIn = driver.findElement(By.xpath("//android.widget.EditText[@content-desc='search_select_checkin']"));
+		btnCheckIn.click();
+		
+		WebElement btnCheckInDate = driver.findElement(By.xpath("//android.view.View[@content-desc='31 May 2025']"));
+		btnCheckInDate.click();
+		
+		WebElement btnOkCheckIn = driver.findElement(By.xpath("//android.widget.Button[@resource-id='android:id/button1']"));
+		btnOkCheckIn.click();
+		
+		WebElement btnCheckOut = driver.findElement(By.xpath("//android.widget.EditText[@content-desc='search_select_checkout']"));
+		btnCheckOut.click();
+		
+		WebElement btnCheckOutDate = driver.findElement(By.xpath("//android.view.View[@content-desc='02 June 2025']"));
+		btnCheckOutDate.click();
+		
+		WebElement btnOkCheckOut = driver.findElement(By.xpath("//android.widget.Button[@resource-id='android:id/button1']"));
+		btnOkCheckOut.click();
+		
+		WebElement ddnRoom = driver.findElement(By.xpath("//android.view.ViewGroup[@resource-id='search_select_no_of_rooms_container']/android.view.ViewGroup"));
+		ddnRoom.click();
+		
+		WebElement ddnTextRoom = driver.findElement(By.xpath("//android.widget.TextView[@text='1-One']"));
+		ddnTextRoom.click();
+		
+		WebElement ddnAdults = driver.findElement(By.xpath("//android.widget.TextView[@text='No. Of Adults']"));
+		ddnAdults.click();
+		
+		WebElement ddnTextAdults = driver.findElement(By.xpath("//android.widget.TextView[@text='1-One']"));
+		ddnTextAdults.click();
+		
+		WebElement txtChildren = driver.findElement(By.xpath("//android.widget.EditText[@content-desc='search_no_of_children']"));
+		txtChildren.sendKeys("1");
+		
+		WebElement btnSearch = driver.findElement(By.xpath("//android.widget.TextView[@text='Search']"));
+		btnSearch.click();
+		
+		WebElement selectHotelTxt = driver.findElement(By.xpath("//android.widget.TextView[@resource-id='select_hotel_text']"));
+		System.out.println(selectHotelTxt.getText());
+		
+	}
+
+}
